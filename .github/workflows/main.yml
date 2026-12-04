@@ -61,8 +61,6 @@ jobs:
         with:
           cuda: ${{ env.CUDA_VERSION }}
           method: 'network'
-          sub-dir: false
-          add-to-path: true
 
       - name: Setup MSVC Environment
         uses: ilammy/msvc-dev-cmd@v1
@@ -83,8 +81,8 @@ jobs:
             -DGGML_CURL=ON ^
             -DCMAKE_CUDA_ARCHITECTURES=61 ^
             -DCMAKE_BUILD_TYPE=Release ^
-            -DCMAKE_CUDA_FLAGS="-allow-unsupported-compiler -Xcompiler /D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH" ^
-            -DCMAKE_CXX_FLAGS="/D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH"
+            -DCMAKE_CUDA_FLAGS="-allow-unsupported-compiler -Xcompiler=/D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH -Xcompiler=/utf-8 -Xcompiler=/EHsc" ^
+            -DCMAKE_CXX_FLAGS="/D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH /utf-8 /EHsc"
 
       - name: Build Project
         shell: cmd
