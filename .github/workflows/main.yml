@@ -139,6 +139,6 @@ jobs:
           tag_name: ${{ steps.get_source_sha.outputs.CURRENT_DATE }}
           target_commitish: ${{ github.sha }}
           name: "audio.cpp cudart11.8 sm6.1 (${{ steps.get_source_sha.outputs.CURRENT_DATE }})"
-          body: "Source repository commit: https://github.com/0xShug0/audio.cpp/tree/${{ steps.get_source_sha.outputs.SOURCE_SHA }}"
+          body: "Source repository commit: https://github.com/0xShug0/audio.cpp/commit/${{ steps.get_source_sha.outputs.SOURCE_SHA }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
